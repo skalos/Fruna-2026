@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de ventas</title>
+</head>
+<body>
+    {% if session.usuario %}
+    <nav>
+        {% if session.rol != 'bodega' %}
+        <a href="{{ url_for('inicio') }}">Inicio</a> |
+        {% endif %}
+        {% if session.rol != 'bodega' %}
+        <a href="{{ url_for('pedidos') }}">Pedidos</a> |
+        {% endif %}
+        {% if session.rol == 'admin' %}
+        <a href="{{ url_for('pantalla') }}" target="_blank">Pantalla clientes</a> |
+        <a href="{{ url_for('usuarios') }}">Usuarios</a> |
+        {% endif %}
+        <a href="{{ url_for('logout') }}">Cerrar sesión ({{ session.usuario }})</a>
+    </nav>
+    <hr>
+    {% endif %}
+
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% for categoria, m in mensajes %}
+            <p style="color: {{ 'green' if categoria == 'ok' else 'red' }}">{{ m }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% block contenido %}{% endblock %}
+</body>
+</html>

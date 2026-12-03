@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div style="display:flex; gap:40px;">
+
+  <div style="flex:3">
+    <h1>Nueva Venta — Orden #{{ orden }}</h1>
+
+    <form method="post" action="{{ url_for('venta_agregar') }}">
+      <label>Producto (Nombre o Código)</label><br>
+      <input type="text" name="producto" list="lista-productos" size="40" required autofocus>
+      <datalist id="lista-productos">
+        {% for p in productos %}
+        <option value="{{ p.nombre }}">{{ p.codigo }}</option>
+        {% endfor %}
+      </datalist>
+      <label>Cantidad</label>
+      <input type="number" name="cantidad" value="1" min="1" style="width:60px" required>
+      <button type="submit">Agregar</button>
+    </form>
+
+    <br>
+
+    <form method="post" action="{{ url_for('venta_quitar') }}">
+      <table border="1" cellpadding="6" cellspacing="0" width="100%">
+        <tr>
+          <th></th><th>Producto</th><th>Cant.</th><th>Precio Unit.</th><th>Subtotal</th>
+        </tr>
+        {% for item in carrito %}
+        <tr>
+          <td><input type="radio" name="indice" value="{{ loop.index0 }}"></td>
+          <td>{{ item.nombre }}</td>
+          <td>{{ item.cantidad }}</td>
+          <td>{{ item.precio|clp }}</td>
+          <td>{{ (item.precio * item.cantidad)|clp }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No hay productos en la venta</td></tr>
+        {% endfor %}
+      </table>
+      <p><small>{{ carrito|length }} líneas de detalle</small></p>
+      <button type="submit">Eliminar Ítem</button>
+    </form>
+
+    <h2>Total: {{ total|clp }}</h2>
+  </div>
+
+    <div style="flex:1">
+    <h2>Método de Pago</h2>
+    <form method="post" action="{{ url_for('venta_cobrar') }}">
+      {% for m in metodos %}
+      <p>
+        <label>
+          <input type="radio" name="metodo" value="{{ m }}" required> {{ m }}
+        </label>
+      </p>
+      {% endfor %}
+      <p><small>Pago simulado: no se conecta a ningún banco.</small></p>
+      <button type="submit" {% if not carrito %}disabled{% endif %}>Confirmar y Cobrar →</button>
+    </form>
+  </div>
+
+</div>
+{% endblock %}

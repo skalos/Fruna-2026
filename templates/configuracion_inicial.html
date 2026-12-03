@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Configuración inicial</h1>
+<p>No hay usuarios registrados. Crea la cuenta de administrador.</p>
+<form method="post">
+    <p><label>Usuario</label><br>
+        <input type="text" name="usuario" required></p>
+    <p><label>RUT</label><br>
+        <input type="text" name="rut" placeholder="12345678-5" required></p>
+    <p><label>Contraseña (mínimo 6 caracteres)</label><br>
+        <input type="password" name="password" required></p>
+    <p><label>Repetir contraseña</label><br>
+        <input type="password" name="password2" required></p>
+    <button type="submit">Crear administrador</button>
+</form>
+{% endblock %}

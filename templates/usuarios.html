@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Usuarios</h1>
+
+<h2>Crear usuario nuevo</h2>
+<form method="post">
+    <p><label>Usuario</label><br>
+        <input type="text" name="usuario" required></p>
+    <p><label>RUT (solo números, sin puntos ni guion)</label><br>
+        <input type="text" name="rut" placeholder="123456785" required
+            inputmode="numeric" maxlength="9"
+            pattern="[0-9]{7,8}[0-9Kk]"
+            title="Solo números, sin puntos ni guion (la K solo al final)"
+            oninput="this.value = this.value.replace(/[^0-9kK]/g, '')"></p>
+    <p><label>Contraseña (mínimo 6 caracteres)</label><br>
+        <input type="password" name="password" required></p>
+    <p><label>Repetir contraseña</label><br>
+        <input type="password" name="password2" required></p>
+    <p><label>Rol</label><br>
+        <select name="rol">
+            <option value="vendedor">Vendedor (ventas, inventario y pedidos)</option>
+            <option value="bodega">Bodega (inventario y pedidos)</option>
+        </select></p>
+    <button type="submit">Crear usuario</button>
+</form>
+
+<h2>Usuarios registrados</h2>
+
+<form method="get" action="{{ url_for('usuarios') }}">
+    <input type="text" name="q" value="{{ q }}" placeholder="Buscar usuario o RUT..." size="30">
+    <button type="submit">Buscar</button>
+    {% if q %}<a href="{{ url_for('usuarios') }}">Limpiar</a>{% endif %}
+</form>
+<br>
+
+
+<form method="post" action="{{ url_for('usuarios_eliminar') }}"
+        onsubmit="if (!this.querySelector('input[name=usuario_id]:checked')) { alert('Selecciona primero un usuario'); return false; } return confirm('¿Eliminar el usuario seleccionado?');">
+    <table border="1" cellpadding="6" cellspacing="0">
+        <tr><th></th><th>Usuario</th><th>RUT</th><th>Rol</th></tr>
+        {% for u in usuarios %}
+        <tr>
+            <td>
+                {% if u.rol != 'admin' %}
+                <input type="radio" name="usuario_id" value="{{ u.id }}">
+                {% endif %}
+            </td>
+            <td>{{ u.usuario }}</td>
+            <td>{{ u.rut }}</td>
+            <td>{{ u.rol }}{% if u.rol == 'admin' %} (protegido){% endif %}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">No se encontraron usuarios</td></tr>
+        {% endfor %}
+    </table>
+
+    <p><button type="submit">Eliminar usuario seleccionado</button></p>
+</form>
+{% endblock %}

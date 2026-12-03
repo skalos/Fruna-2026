@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Iniciar sesión</h1>
+<form method="post">
+    <p>
+        <label>Usuario o RUT</label><br>
+        <input type="text" name="usuario_o_rut" required>
+    </p>
+    <p>
+        <label>Contraseña</label><br>
+        <input type="password" name="password" required>
+    </p>
+    <button type="submit">Entrar</button>
+</form>
+{% endblock %}

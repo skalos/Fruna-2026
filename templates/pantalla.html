@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="5">
+    <title>Estado de pedidos</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; }
+        header { background: #e31b1b; color: #fff; text-align: center;
+                 padding: 18px; font-size: 32px; font-weight: bold; }
+        .columnas { display: flex; min-height: 85vh; }
+        .col { flex: 1; padding: 20px; text-align: center; }
+        .col + .col { border-left: 3px solid #ddd; }
+        .col h2 { font-size: 42px; margin-top: 10px; }
+        .prep h2 { color: #e8590c; }
+        .listo h2 { color: #0a8f5b; }
+        .numero { display: inline-block; font-size: 72px; font-weight: bold; margin: 10px 25px; }
+        .listo .numero { color: #0a8f5b; }
+    </style>
+</head>
+<body>
+    <header>Estado de tu pedido</header>
+    <div class="columnas">
+        <div class="col prep">
+            <h2>En preparación</h2>
+            {% for p in preparacion %}
+            <span class="numero">#{{ p.venta_id }}</span>
+            {% endfor %}
+        </div>
+        <div class="col listo">
+            <h2>¡Listo para retirar!</h2>
+            {% for p in listos %}
+            <span class="numero">#{{ p.venta_id }}</span>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

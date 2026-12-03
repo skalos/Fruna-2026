@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block contenido %}
+{% macro lista(p) %}
+<ul style="margin:6px 0; padding-left:18px;">
+  {% for l in p.lineas %}<li><strong>{{ l.cantidad }}x</strong> {{ l.nombre }}</li>{% endfor %}
+</ul>
+{% endmacro %}
+
+<h1>Cola de Preparación en Bodega / Mesón</h1>
+<p><small>Se actualiza sola cada 10 segundos. Doble clic en una orden de "Listo" para marcarla como retirada.</small></p>
+
+<div style="display:flex; gap:20px; align-items:flex-start;">
+
+  <!-- 1. PENDIENTE -->
+  <div style="flex:1; border:1px solid #ccc; padding:10px;">
+    <h2>1. Pendiente (Pagados) [{{ pendientes|length }}]</h2>
+    {% for p in pendientes %}
+    <div style="border:1px solid #ddd; padding:10px; margin-bottom:10px;">
+      <strong style="color:red; font-size:1.2em;">Orden #{{ p.venta_id }}</strong>
+      <small style="float:right;">Hace {{ p.minutos }} min</small>
+      {{ lista(p) }}
+      <form method="post" action="{{ url_for('pedido_mover', pedido_id=p.id) }}">
+        <button name="destino" value="en preparacion">Iniciar Preparación →</button>
+      </form>
+    </div>
+    {% else %}<p><small>Sin pedidos pendientes</small></p>{% endfor %}
+  </div>
+
+  <!-- 2. EN PREPARACION -->
+  <div style="flex:1; border:1px solid #ccc; padding:10px;">
+    <h2>2. En Preparación [{{ preparacion|length }}]</h2>
+    {% for p in preparacion %}
+    <div style="border:1px solid #ddd; padding:10px; margin-bottom:10px;">
+      <strong style="color:red; font-size:1.2em;">Orden #{{ p.venta_id }}</strong>
+      <small style="float:right;">Hace {{ p.minutos }} min</small>
+      {{ lista(p) }}
+      <form method="post" action="{{ url_for('pedido_mover', pedido_id=p.id) }}">
+        <button name="destino" value="listo">✓ Marcar Listo para Retiro</button>
+        <button name="destino" value="pendiente">← Volver a pendiente</button>
+      </form>
+    </div>
+    {% else %}<p><small>Nada en preparación</small></p>{% endfor %}
+  </div>
+
+  <!-- 3. LISTO EN MESON -->
+  <div style="flex:1; border:1px solid #ccc; padding:10px;">
+    <h2>3. Listo en Mesón [{{ listos|length }}]</h2>
+    {% for p in listos %}
+    <div ondblclick="retirar({{ p.id }})" title="Doble clic para marcar como retirada"
+         style="border:1px solid #0a8f5b; padding:10px; margin-bottom:10px; user-select:none; cursor:pointer;">
+      <strong style="color:#0a8f5b; font-size:1.2em;">Orden #{{ p.venta_id }}</strong>
+      <small style="float:right;">Hace {{ p.minutos }} min</small>
+      {{ lista(p) }}
+      <form method="post" action="{{ url_for('pedido_mover', pedido_id=p.id) }}"
+            ondblclick="event.stopPropagation()">
+        <button name="destino" value="en preparacion">← Volver a preparación</button>
+      </form>
+      <form id="retirar-{{ p.id }}" method="post" action="{{ url_for('pedido_mover', pedido_id=p.id) }}">
+        <input type="hidden" name="destino" value="entregado">
+      </form>
+    </div>
+    {% else %}<p><small>Nada listo para retiro</small></p>{% endfor %}
+  </div>
+
+</div>
+
+<script>
+function retirar(id) {
+    document.getElementById("retirar-" + id).submit();
+}
+setTimeout(function () { location.reload(); }, 10000);
+</script>
+{% endblock %}

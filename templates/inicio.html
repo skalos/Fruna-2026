@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Bienvenida, {{ session.usuario }}</h1>
+<ul>
+    <li><a href="{{ url_for('venta') }}">Realizar ventas</a></li>
+    <li><a href="{{ url_for('inventario') }}">Inventario</a></li>
+    <li>Historial de ventas (próximamente)</li>
+    <li><a href="{{ url_for('pedidos') }}">Pantalla de pedidos</a></li>
+</ul>
+{% endblock %}
