@@ -615,6 +615,27 @@ def pantalla():
         listos=cargar_pedidos(db, ["listo"]),
     )
 
+@app.route("/historial_ventas")
+@login_requerido
+def historial_ventas():
+    db = get_db()
+    ventas = db.execute("""
+    SELECT
+        v.id AS venta_id,
+        v.fecha,
+        v.total,
+        u.usuario AS nombre_usuario
+    FROM ventas v
+    INNER JOIN usuarios u
+        ON v.usuario_id = u.id
+    ORDER BY v.fecha DESC
+    """).fetchall()
+    total = db.execute("SELECT COUNT(*) FROM ventas").fetchone()[0]
+    return render_template(
+        "historial_ventas.html",
+        ventas=ventas, total=total,
+    )
+
 RUTAS_BODEGA = {
     "pedidos", "pedido_mover", "pantalla",
     "inventario", "inventario_agregar", "inventario_editar",

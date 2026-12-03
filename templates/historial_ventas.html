@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Historial de Ventas</h1>
+<br>
+<br>
+<table border="1" cellpadding="6" cellspacing="0" width="100%">
+  <tr>
+    <th>Fecha</th><th>Total</th><th>Vendedor</th>
+  </tr>
+  {% for p in ventas %}
+  <tr>
+    <td>{{ p.fecha }}</td>
+    <td>{{ p.total }}</td>
+    <td>{{ p.nombre_usuario }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6">No se encontraron registros de venta</td></tr>
+  {% endfor %}
+</table>
+
+
+{% endblock %}
