@@ -616,7 +616,7 @@ def pantalla():
     )
 
 @app.route("/historial_ventas")
-@login_requerido
+@admin_requerido
 def historial_ventas():
     db = get_db()
     ventas = db.execute("""

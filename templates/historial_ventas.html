@@ -1,22 +1,76 @@
+
 {% extends "base.html" %}
 {% block contenido %}
+
 <h1>Historial de Ventas</h1>
+
 <br>
-<br>
-<table border="1" cellpadding="6" cellspacing="0" width="100%">
-  <tr>
-    <th>Fecha</th><th>Total</th><th>Vendedor</th>
-  </tr>
-  {% for p in ventas %}
-  <tr>
-    <td>{{ p.fecha }}</td>
-    <td>{{ p.total }}</td>
-    <td>{{ p.nombre_usuario }}</td>
-  </tr>
-  {% else %}
-  <tr><td colspan="6">No se encontraron registros de venta</td></tr>
-  {% endfor %}
+
+<label>Buscar por fecha:</label>
+<input type="date" id="buscarFecha">
+
+<label>Buscar por usuario:</label>
+<input type="text" id="buscarUsuario" placeholder="Nombre de usuario">
+
+<button type="button" onclick="filtrarVentas()">Buscar</button>
+<button type="button" onclick="limpiarBusqueda()">Limpiar</button>
+
+<br><br>
+
+<table border="1" cellpadding="6" cellspacing="0" width="100%" id="tablaVentas">
+    <tr>
+        <th>Fecha</th>
+        <th>Total</th>
+        <th>Vendedor</th>
+    </tr>
+
+    {% for p in ventas %}
+    <tr>
+        <td>{{ p.fecha }}</td>
+        <td>{{ p.total }}</td>
+        <td>{{ p.nombre_usuario }}</td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="3">No se encontraron registros de venta</td>
+    </tr>
+    {% endfor %}
 </table>
 
+<script>
+function filtrarVentas() {
+    let fecha = document.getElementById("buscarFecha").value;
+    let usuario = document.getElementById("buscarUsuario").value.toLowerCase().trim();
+
+    let tabla = document.getElementById("tablaVentas");
+    let filas = tabla.getElementsByTagName("tr");
+
+    for (let i = 1; i < filas.length; i++) {
+        let celdas = filas[i].getElementsByTagName("td");
+
+        if (celdas.length < 3) continue;
+
+        let fechaVenta = celdas[0].textContent.trim().substring(0, 10);
+        let nombreUsuario = celdas[2].textContent.toLowerCase().trim();
+
+        let coincideFecha = !fecha || fechaVenta === fecha;
+        let coincideUsuario = !usuario || nombreUsuario.includes(usuario);
+
+        filas[i].style.display =
+            coincideFecha && coincideUsuario ? "" : "none";
+    }
+}
+
+function limpiarBusqueda() {
+    document.getElementById("buscarFecha").value = "";
+    document.getElementById("buscarUsuario").value = "";
+
+    let filas = document.getElementById("tablaVentas").getElementsByTagName("tr");
+
+    for (let i = 1; i < filas.length; i++) {
+        filas[i].style.display = "";
+    }
+}
+</script>
 
 {% endblock %}
