@@ -1,0 +1,5 @@
+/* Vista: Inicio de sesion */
+.login { width: 100%; max-width: 340px; }
+.login h1 { font-size: 24px; }
+.login__subtitulo { color: var(--texto-suave); font-size: 12.5px; margin: 2px 0 24px; }
+.login .btn { margin-top: 6px; }

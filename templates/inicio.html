@@ -1,12 +1,30 @@
 {% extends "base.html" %}
+{% block titulo %}Inicio · Fruna{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/inicio.css') }}">{% endblock %}
 {% block contenido %}
-<h1>Bienvenida, {{ session.usuario }}</h1>
-<ul>
-    <li><a href="{{ url_for('venta') }}">Realizar ventas</a></li>
-    <li><a href="{{ url_for('inventario') }}">Inventario</a></li>
-    {% if session.rol == 'admin' %}
-    <li><a href="{{ url_for('historial_ventas') }}">Historial de ventas</a></li>
-    {% endif %}
-    <li><a href="{{ url_for('pedidos') }}">Pantalla de pedidos</a></li>
-</ul>
+<section class="inicio">
+    <h1 class="inicio__saludo">Bienvenida, {{ session.usuario }}</h1>
+    <p class="inicio__sub">¿Qué quieres hacer?</p>
+
+    <nav class="inicio__menu">
+        <a class="inicio__boton" href="{{ url_for('venta') }}">
+            <span class="inicio__titulo">Realizar Nueva Venta</span>
+            <span class="inicio__detalle">Registrar productos y cobrar</span>
+        </a>
+        <a class="inicio__boton" href="{{ url_for('inventario') }}">
+            <span class="inicio__titulo">Inventario</span>
+            <span class="inicio__detalle">Productos, precios y stock</span>
+        </a>
+        {% if session.rol == 'admin' %}
+        <a class="inicio__boton" href="{{ url_for('historial_ventas') }}">
+            <span class="inicio__titulo">Historial de ventas</span>
+            <span class="inicio__detalle">Ventas registradas por fecha y usuario</span>
+        </a>
+        {% endif %}
+        <a class="inicio__boton" href="{{ url_for('pedidos') }}">
+            <span class="inicio__titulo">Cola de pedidos</span>
+            <span class="inicio__detalle">Cola de preparación y entrega</span>
+        </a>
+    </nav>
+</section>
 {% endblock %}

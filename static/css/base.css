@@ -1,0 +1,237 @@
+/* =========================================================
+   Fruna POS & Despacho - estilos base (compartidos)
+   Se carga en TODAS las vistas desde templates/base.html
+   ========================================================= */
+:root {
+  --rojo: #E11B1B;
+  --rojo-oscuro: #BF1212;
+  --rojo-suave: #FDECEC;
+  --texto: #111111;
+  --texto-suave: #6B6B6B;
+  --borde: #E3E3E3;
+  --fondo: #FFFFFF;
+  --fondo-suave: #F6F6F6;
+  --verde: #1E8E3E;
+  --verde-suave: #E6F4EA;
+  --ambar: #B7791F;
+  --ambar-suave: #FFF4DB;
+  --radio: 8px;
+  --margen-pagina: 50px;
+  --fuente: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--fuente);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+h1 { font-size: 24px; font-weight: 700; }
+h2 { font-size: 18px; font-weight: 700; }
+p  { margin: 0; }
+a  { color: inherit; }
+
+:focus-visible { outline: 3px solid rgba(225, 27, 27, .35); outline-offset: 2px; }
+
+/* ---------- Encabezado (rojo) ---------- */
+.encabezado {
+  background: var(--rojo);
+  color: #fff;
+  height: 76px;
+  padding: 0 var(--margen-pagina);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.encabezado__logo { display: inline-flex; align-items: center; }
+.encabezado__logo img { height: 58px; width: auto; display: block; }
+.encabezado__nav { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.encabezado__nav a {
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 8px 18px;
+  border: 1.5px solid rgba(255, 255, 255, .65);
+  border-radius: 999px;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.encabezado__nav a:hover { background: rgba(255, 255, 255, .18); border-color: #fff; }
+.encabezado__nav a.activo { background: #fff; color: var(--rojo); border-color: #fff; }
+/* Cerrar sesion: boton blanco relleno */
+.encabezado__nav a.encabezado__salir { background: #fff; color: var(--rojo); border-color: #fff; }
+.encabezado__nav a.encabezado__salir:hover { background: var(--rojo-suave); }
+.encabezado__usuario { font-size: 13px; opacity: .9; }
+
+/* ---------- Contenido ---------- */
+.contenido {
+  flex: 1;
+  width: 100%;
+  padding: 32px var(--margen-pagina);
+}
+.contenido--centrado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.titulo-vista { margin-bottom: 20px; }
+.titulo-vista p { color: var(--texto-suave); margin-top: 4px; }
+
+/* ---------- Pie de pagina (rojo) ---------- */
+.pie {
+  background: var(--rojo);
+  color: #fff;
+  padding: 28px var(--margen-pagina) 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 28px 24px;
+}
+.pie__titulo { font-size: 18px; font-weight: 700; }
+.pie__detalle { font-size: 11px; opacity: .85; margin-top: 28px; }
+.pie a { color: #fff; font-size: 12px; text-decoration: none; }
+.pie a:hover { text-decoration: underline; }
+
+/* ---------- Formularios ---------- */
+.campo { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.campo label { font-size: 12px; font-weight: 600; }
+.campo small { color: var(--texto-suave); font-size: 12px; }
+
+input[type="text"], input[type="password"], input[type="number"],
+input[type="search"], input[type="date"], select, textarea {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--texto);
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+}
+textarea { height: auto; padding: 8px 12px; }
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--rojo);
+  box-shadow: 0 0 0 3px rgba(225, 27, 27, .15);
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 18px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--rojo);
+  border: 1px solid var(--rojo);
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .15s, border-color .15s;
+}
+.btn:hover { background: var(--rojo-oscuro); border-color: var(--rojo-oscuro); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn--secundario { color: var(--texto); background: #fff; border-color: var(--borde); }
+.btn--secundario:hover { background: var(--fondo-suave); border-color: #cfcfcf; }
+.btn--peligro { color: var(--rojo); background: #fff; border-color: var(--rojo); }
+.btn--peligro:hover { color: #fff; background: var(--rojo); }
+.btn--grande { height: 48px; font-size: 15px; width: 100%; }
+.btn--chico { height: 28px; padding: 0 10px; font-size: 12px; }
+
+/* ---------- Tarjetas y tablas ---------- */
+.tarjeta {
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 20px;
+}
+
+.tabla-contenedor { overflow-x: auto; border: 1px solid var(--borde); border-radius: var(--radio); }
+.tabla { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tabla th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--texto-suave);
+  background: var(--fondo-suave);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--borde);
+  white-space: nowrap;
+}
+.tabla td { padding: 10px 14px; border-bottom: 1px solid var(--borde); vertical-align: middle; }
+.tabla tbody tr:last-child td { border-bottom: 0; }
+.tabla tbody tr:hover { background: #FAFAFA; }
+.tabla .num { text-align: right; font-variant-numeric: tabular-nums; }
+.tabla .acciones { text-align: right; white-space: nowrap; }
+.tabla .vacio { text-align: center; color: var(--texto-suave); padding: 28px; }
+
+/* ---------- Etiquetas de estado ---------- */
+.estado {
+  display: inline-block;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+  background: var(--fondo-suave);
+  color: var(--texto-suave);
+}
+.estado--ok    { background: var(--verde-suave); color: var(--verde); }
+.estado--bajo  { background: var(--rojo-suave);  color: var(--rojo-oscuro); }
+.estado--aviso { background: var(--ambar-suave); color: var(--ambar); }
+
+/* ---------- Mensajes (flash de Flask) ---------- */
+.alerta {
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  border-radius: 6px;
+  border: 1px solid var(--borde);
+  background: var(--fondo-suave);
+}
+.alerta--error { background: var(--rojo-suave); border-color: #F5B5B5; color: var(--rojo-oscuro); }
+.alerta--ok    { background: var(--verde-suave); border-color: #B9DFC4; color: var(--verde); }
+
+/* ---------- Ventana modal (editar / agregar) ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, .45);
+  z-index: 50;
+}
+.modal.abierto { display: flex; }
+.modal__caja { width: 100%; max-width: 440px; background: #fff; border-radius: 12px; padding: 24px; }
+.modal__caja h2 { margin-bottom: 16px; }
+.modal__acciones { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+
+@media (max-width: 700px) {
+  :root { --margen-pagina: 20px; }
+  .encabezado { height: auto; min-height: 64px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+  .encabezado__logo img { height: 44px; }
+  .encabezado__nav { gap: 16px; flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

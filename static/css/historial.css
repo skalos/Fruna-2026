@@ -1,0 +1,19 @@
+/* Vista: Historial de ventas */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 16px;
+}
+.filtros .campo { margin-bottom: 0; min-width: 160px; }
+.historial__resumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.historial__dato { min-width: 180px; padding: 14px 18px; border: 1px solid var(--borde); border-radius: var(--radio); }
+.historial__dato span { display: block; font-size: 12px; color: var(--texto-suave); }
+.historial__dato strong { font-size: 22px; font-variant-numeric: tabular-nums; }
+.historial .anulada td { color: var(--texto-suave); text-decoration: line-through; }

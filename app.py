@@ -559,7 +559,7 @@ def cargar_pedidos(db, estados):
     """Trae los pedidos en esos estados, con sus productos y los minutos de espera."""
     marcas = ",".join("?" * len(estados))
     filas = db.execute(
-        f"SELECT p.id, p.venta_id, v.fecha FROM pedidos p "
+        f"SELECT p.id, p.venta_id, p.estado, v.fecha FROM pedidos p "
         f"JOIN ventas v ON v.id = p.venta_id "
         f"WHERE p.estado IN ({marcas}) ORDER BY v.fecha, p.id",
         estados,
@@ -576,6 +576,7 @@ def cargar_pedidos(db, estados):
         resultado.append({
             "id": f["id"],
             "venta_id": f["venta_id"],
+            "estado": f["estado"],
             "minutos": max(int(espera.total_seconds() // 60), 0),
             "lineas": lineas,
         })

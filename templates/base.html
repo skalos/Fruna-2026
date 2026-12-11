@@ -2,32 +2,52 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Sistema de ventas</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}Fruna POS & Despacho{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    {% block css %}{% endblock %}
 </head>
-<body>
-    {% if session.usuario %}
-    <nav>
-        {% if session.rol != 'bodega' %}
-        <a href="{{ url_for('inicio') }}">Inicio</a> |
-        {% endif %}
-        {% if session.rol != 'bodega' %}
-        <a href="{{ url_for('pedidos') }}">Pedidos</a> |
-        {% endif %}
-        {% if session.rol == 'admin' %}
-        <a href="{{ url_for('pantalla') }}" target="_blank">Pantalla clientes</a> |
-        <a href="{{ url_for('usuarios') }}">Usuarios</a> |
-        {% endif %}
-        <a href="{{ url_for('logout') }}">Cerrar sesión ({{ session.usuario }})</a>
-    </nav>
-    <hr>
-    {% endif %}
+<body class="{% block clase_body %}{% endblock %}">
 
-    {% with mensajes = get_flashed_messages(with_categories=true) %}
-        {% for categoria, m in mensajes %}
-            <p style="color: {{ 'green' if categoria == 'ok' else 'red' }}">{{ m }}</p>
-        {% endfor %}
-    {% endwith %}
+    {# Encabezado rojo: se ve siempre (también en el login). Solo la TV lo vacía. #}
+    {% block encabezado %}
+    <header class="encabezado">
+        <a class="encabezado__logo" href="{{ url_for('inicio') if session.usuario else url_for('login') }}">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Fruna">
+        </a>
+        {% if session.usuario %}
+        <nav class="encabezado__nav">
+            {% if session.rol != 'bodega' %}
+            <a href="{{ url_for('inicio') }}" class="{{ 'activo' if request.endpoint == 'inicio' }}">Inicio</a>
+            <a href="{{ url_for('pedidos') }}" class="{{ 'activo' if request.endpoint == 'pedidos' }}">Cola Pedidos</a>
+            {% endif %}
+            {% if session.rol == 'admin' %}
+            <a href="{{ url_for('pantalla') }}" target="_blank">Pantalla clientes</a>
+            <a href="{{ url_for('usuarios') }}" class="{{ 'activo' if request.endpoint == 'usuarios' }}"> Crear usuario</a>
+            {% endif %}
+            <a href="{{ url_for('logout') }}" class="encabezado__salir">Cerrar sesión ({{ session.usuario }})</a>
+        </nav>
+        {% endif %}
+    </header>
+    {% endblock %}
 
-    {% block contenido %}{% endblock %}
+    {# El contenido va dentro de <main class="contenido">: es lo que empuja el pie hasta abajo #}
+    <main class="contenido {% block clase_contenido %}{% endblock %}">
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+            {% for categoria, m in mensajes %}
+                <div class="alerta {{ 'alerta--ok' if categoria == 'ok' else 'alerta--error' }}">{{ m }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        {% block contenido %}{% endblock %}
+    </main>
+
+    {% block pie %}
+    <footer class="pie">
+        <div>
+            <p class="pie__titulo">Fruna — Sistema POS &amp; Despacho</p>
+        </div>
+    </footer>
+    {% endblock %}
 </body>
 </html>

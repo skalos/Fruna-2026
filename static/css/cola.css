@@ -1,0 +1,60 @@
+/* Vista: Cola de pedidos (3 columnas, para bodega / meson) */
+.cola {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+.cola__columna {
+  background: var(--fondo-suave);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 14px;
+  min-height: 60vh;
+}
+.cola__titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--borde);
+  font-size: 16px;
+  font-weight: 700;
+}
+.cola__contador {
+  min-width: 28px;
+  padding: 1px 8px;
+  text-align: center;
+  font-size: 13px;
+  color: #fff;
+  background: var(--texto-suave);
+  border-radius: 999px;
+}
+.cola__columna--pendiente   .cola__titulo { border-color: var(--ambar); }
+.cola__columna--preparacion .cola__titulo { border-color: var(--rojo); }
+.cola__columna--listo       .cola__titulo { border-color: var(--verde); }
+.cola__columna--preparacion .cola__contador { background: var(--rojo); }
+.cola__columna--listo       .cola__contador { background: var(--verde); }
+
+.pedido {
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  user-select: none;
+}
+.pedido[draggable="true"] { cursor: grab; }
+.pedido.arrastrando { opacity: .5; }
+.cola__columna.sobre { outline: 2px dashed var(--rojo); outline-offset: -6px; }
+.pedido__cabecera { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.pedido__numero { font-size: 20px; font-weight: 800; }
+.pedido__hora { font-size: 12px; color: var(--texto-suave); }
+.pedido__items { margin: 0; padding-left: 18px; font-size: 13px; }
+.pedido__acciones { display: flex; gap: 8px; margin-top: 10px; }
+.pedido--listo { border-color: #B9DFC4; background: #F7FCF8; }
+.cola__ayuda { margin-top: 14px; font-size: 12px; color: var(--texto-suave); }
+.cola__vacio { text-align: center; font-size: 13px; color: var(--texto-suave); padding: 18px 0; }
+
+@media (max-width: 900px) { .cola { grid-template-columns: 1fr; } .cola__columna { min-height: 0; } }

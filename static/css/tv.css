@@ -1,0 +1,51 @@
+/* Vista: Pantalla de TV para clientes (en preparacion / listos)
+   Usar con <body class="tv"> y la plantilla sin menu ni pie. */
+body.tv { height: 100vh; overflow: hidden; background: #fff; }
+
+.tv__paneles {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 0;
+}
+.tv__panel { padding: 3vh 3vw; display: flex; flex-direction: column; min-height: 0; }
+.tv__panel + .tv__panel { border-left: 4px solid var(--borde); }
+.tv__panel h2 {
+  font-size: clamp(26px, 3.6vw, 56px);
+  font-weight: 800;
+  text-align: center;
+  padding-bottom: 2vh;
+  margin-bottom: 3vh;
+  border-bottom: 6px solid var(--rojo);
+}
+.tv__panel--listo h2 { border-color: var(--verde); color: var(--verde); }
+.tv__panel--listo { background: #F4FBF6; }
+
+.tv__numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(110px, 12vw, 200px), 1fr));
+  gap: 2vh 1.5vw;
+  align-content: start;
+  overflow: hidden;
+}
+.tv__numero {
+  padding: 1.5vh 0;
+  text-align: center;
+  font-size: clamp(36px, 5.5vw, 90px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  background: #fff;
+  border: 3px solid var(--borde);
+  border-radius: 14px;
+}
+.tv__panel--listo .tv__numero { color: #fff; background: var(--verde); border-color: var(--verde); }
+.tv__vacio { grid-column: 1 / -1; text-align: center; font-size: clamp(16px, 1.8vw, 28px); color: var(--texto-suave); }
+
+/* Resalta un pedido recien marcado como listo */
+.tv__numero.nuevo { animation: destello 1.2s ease-out 3; }
+@keyframes destello { 50% { transform: scale(1.08); box-shadow: 0 0 0 10px rgba(30, 142, 62, .25); } }
+
+.tv .contenido { padding: 0; display: flex; flex-direction: column; min-height: 0; flex: 1; }
+
+/* Pedido ya en preparación: verde (los pendientes se quedan en negro) */
+.tv__numero--preparando { color: var(--verde); border-color: var(--verde); background: var(--verde-suave); }

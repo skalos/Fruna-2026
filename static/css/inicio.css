@@ -1,0 +1,33 @@
+/* Vista: Inicio (menu principal) */
+.inicio { width: 100%; max-width: 900px; margin: 0 auto; }
+.inicio__saludo { font-size: 30px; font-weight: 800; }
+.inicio__sub { color: var(--texto-suave); margin: 4px 0 28px; }
+
+.inicio__menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.inicio__boton {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 22px 24px;
+  color: var(--texto);
+  text-decoration: none;
+  background: #fff;
+  border: 2px solid var(--borde);
+  border-radius: 18px;
+  transition: background .15s, border-color .15s, color .15s, transform .15s;
+}
+.inicio__boton:hover,
+.inicio__boton:focus-visible {
+  color: #fff;
+  background: var(--rojo);
+  border-color: var(--rojo);
+  transform: translateY(-2px);
+}
+.inicio__titulo { font-size: 18px; font-weight: 700; }
+.inicio__detalle { font-size: 13px; color: var(--texto-suave); transition: color .15s; }
+.inicio__boton:hover .inicio__detalle,
+.inicio__boton:focus-visible .inicio__detalle { color: rgba(255, 255, 255, .9); }

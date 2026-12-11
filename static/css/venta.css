@@ -1,0 +1,75 @@
+/* Vista: Realizar venta */
+.venta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  align-items: start;
+}
+
+.venta__buscador { display: grid; grid-template-columns: 1fr 110px auto; gap: 10px; align-items: end; margin-bottom: 20px; }
+.venta__buscador .campo { margin-bottom: 0; }
+
+.venta__detalle h2 { margin-bottom: 12px; }
+/* La tabla tiene alto fijo y scroll interno: el pie ya no se mueve al agregar productos */
+.venta__detalle .tabla-contenedor { height: 42vh; min-height: 260px; overflow-y: auto; }
+.venta__detalle .tabla th { position: sticky; top: 0; z-index: 1; }
+
+.venta__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 2px solid var(--texto);
+  font-size: 18px;
+  font-weight: 700;
+}
+.venta__total strong { font-size: 30px; font-variant-numeric: tabular-nums; }
+
+/* Panel de pago (derecha) */
+.venta__pago { position: sticky; top: 20px; }
+.venta__pago h2 { margin-bottom: 14px; }
+
+.metodos { display: grid; gap: 10px; margin-bottom: 20px; }
+.metodo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--texto);
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.metodo:hover { border-color: #c9c9c9; }
+.metodo.activo { border: 2px solid var(--rojo); background: var(--rojo-suave); padding: 11px 13px; }
+.metodo small { display: block; font-weight: 400; font-size: 12px; color: var(--texto-suave); }
+
+.venta__qr {
+  display: none;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 20px;
+  border: 1px dashed var(--borde);
+  border-radius: var(--radio);
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--texto-suave);
+  text-align: center;
+}
+.venta__qr.visible { display: flex; }
+
+@media (max-width: 980px) {
+  .venta { grid-template-columns: 1fr; }
+  .venta__pago { position: static; }
+  .venta__buscador { grid-template-columns: 1fr 90px; }
+  .venta__buscador .btn { grid-column: 1 / -1; }
+}

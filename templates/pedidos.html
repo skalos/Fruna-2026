@@ -47,7 +47,7 @@
     <h2>3. Listo en Mesón [{{ listos|length }}]</h2>
     {% for p in listos %}
     <div ondblclick="retirar({{ p.id }})" title="Doble clic para marcar como retirada"
-         style="border:1px solid #0a8f5b; padding:10px; margin-bottom:10px; user-select:none; cursor:pointer;">
+        style="border:1px solid #0a8f5b; padding:10px; margin-bottom:10px; user-select:none; cursor:pointer;">
       <strong style="color:#0a8f5b; font-size:1.2em;">Orden #{{ p.venta_id }}</strong>
       <small style="float:right;">Hace {{ p.minutos }} min</small>
       {{ lista(p) }}
