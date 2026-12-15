@@ -67,5 +67,6 @@ Luego abre en el navegador: <http://127.0.0.1:5000>
 - La clave secreta de sesión (`app.secret_key` en `app.py`) es de ejemplo. Debe cambiarse antes de usar el sistema fuera de un entorno de pruebas.
 
 ## Integrantes
+- Nicolas Vidal
 - Kimberly Alcatruz
 - Bastian Gallardo
